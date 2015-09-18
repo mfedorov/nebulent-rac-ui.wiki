@@ -39,13 +39,13 @@ Demonetization of the app is done via Upstart (which is by default is used in ub
     end script
 
 2) add a rule in  /etc/dbus-1/system.d/Upstart.conf for deploy users to be able to manipulate job (start/stop/restart) without sudo privilages:
-    <policy group="railsapp">
-        <allow send_destination="com.ubuntu.Upstart"
-           send_interface="org.freedesktop.DBus.Properties" />
-        <allow send_destination="com.ubuntu.Upstart"
-           send_interface="com.ubuntu.Upstart0_6" />
-        <allow send_destination="com.ubuntu.Upstart"
-           send_interface="com.ubuntu.Upstart0_6.Job" />
-        <allow send_destination="com.ubuntu.Upstart"
-           send_interface="com.ubuntu.Upstart0_6.Instance" />
-    </policy>
+    `<policy group="railsapp">`
+        `<allow send_destination="com.ubuntu.Upstart"`
+           `send_interface="org.freedesktop.DBus.Properties" />`
+        `<allow send_destination="com.ubuntu.Upstart"`
+           `send_interface="com.ubuntu.Upstart0_6" />`
+        `<allow send_destination="com.ubuntu.Upstart"`
+           `send_interface="com.ubuntu.Upstart0_6.Job" />`
+        `<allow send_destination="com.ubuntu.Upstart"`
+           `send_interface="com.ubuntu.Upstart0_6.Instance" />`
+    `</policy>`
