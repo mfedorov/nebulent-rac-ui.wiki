@@ -38,9 +38,9 @@ Demonetization of the app is done via Upstart (which is by default is used in ub
             exec forever start -c /usr/local/bin/coffee /var/www/rac-client/nebulent-rac-ui/app.coffee
     end script
 
-2) add a rule in  /etc/dbus-1/system.d/Upstart.conf for deploy users to be able to manipulate job (start/stop/restart) without sudo privilages:
-''' ~ xml
-      <policy group="railsapp">
+2) add a rule in  /etc/dbus-1/system.d/Upstart.conf for deploy users to be able to manipulate job (start/stop/restart) without sudo privileges:
+'''xml
+      <policy group="deploy">
           <allow send_destination="com.ubuntu.Upstart"
              send_interface="org.freedesktop.DBus.Properties" />
           <allow send_destination="com.ubuntu.Upstart"
