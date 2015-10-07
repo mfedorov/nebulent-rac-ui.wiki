@@ -39,7 +39,7 @@ Demonetization of the app is done via Upstart (which is by default is used in ub
     end script
 
 2) add a rule in  /etc/dbus-1/system.d/Upstart.conf for deploy users to be able to manipulate job (start/stop/restart) without sudo privileges:
-'''xml
+```xml
       <policy group="deploy">
           <allow send_destination="com.ubuntu.Upstart"
              send_interface="org.freedesktop.DBus.Properties" />
@@ -50,4 +50,4 @@ Demonetization of the app is done via Upstart (which is by default is used in ub
           <allow send_destination="com.ubuntu.Upstart"
              send_interface="com.ubuntu.Upstart0_6.Instance" />
       </policy>
-'''
+```
