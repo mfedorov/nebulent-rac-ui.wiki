@@ -1,7 +1,7 @@
 Demonetization of the app is done via Upstart (which is by default is used in ubuntu for those purposes)
 
 1) create upstart script in /etc/init with the following content
-
+```
     description     "Rac client starting Node with Upstart and Forever"
 
     # Start up when the system hits any normal runlevel, and 
@@ -37,7 +37,7 @@ Demonetization of the app is done via Upstart (which is by default is used in ub
     	    echo "Debug Message" >> /tmp/upstart
             exec forever start -c /usr/local/bin/coffee /var/www/rac-client/nebulent-rac-ui/app.coffee
     end script
-
+```
 2) add a rule in  /etc/dbus-1/system.d/Upstart.conf for deploy users to be able to manipulate job (start/stop/restart) without sudo privileges:
 ```xml
       <policy group="deploy">
